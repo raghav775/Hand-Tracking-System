@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Particle Gesture System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="ui-panel">
+        <h2 class="title">PARTICLE MATRIX</h2>
+
+        <div class="section">
+            <label>TEMPLATE</label>
+            <div class="button-group">
+                <button id="btn-hearts" class="template-btn active">Hearts</button>
+                <button id="btn-flowers" class="template-btn">Flowers</button>
+                <button id="btn-fireworks" class="template-btn">Fireworks</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <label>SYSTEM COLOR</label>
+            <div class="color-picker-container">
+                <input type="color" id="color-picker" value="#ff2d55">
+                <div id="color-display" style="background-color: #ff2d55;"></div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <p id="camera-status" class="status-loading">Starting camera...</p>
+            <p id="zoom-lock-indicator" style="color: #ff2d55; font-weight: bold; display: none;">&#9632; ZOOM LOCKED</p>
+            <div class="gesture-guide">
+                <div class="guide-row"><span class="guide-icon">&#128400;</span><span>Open Palm &rarr; Zoom</span></div>
+                <div class="guide-row"><span class="guide-icon">&#9757;</span><span>Index Finger &rarr; Rotate</span></div>
+                <div class="guide-row"><span class="guide-icon">&#9994;</span><span>Fist &rarr; Lock / Unlock</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera preview in bottom-right corner -->
+    <div id="webcam-container">
+        <div id="cam-header">
+            <span class="cam-title">&#9679; LIVE</span>
+            <button id="toggle-camera" title="Toggle preview">&#8854;</button>
+        </div>
+        <video id="webcam" autoplay playsinline style="display:none;"></video>
+        <canvas id="output_canvas"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
